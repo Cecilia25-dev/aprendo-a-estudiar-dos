@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compruebo lo que observé</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Lexend:wght@600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Comfortaa',sans-serif;color:#111;background-color:#fff;
+background-image:linear-gradient(#ECECEC 2px,transparent 2px),linear-gradient(90deg,#ECECEC 2px,transparent 2px);background-size:48px 48px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 28px}
+h1{font-family:'Lexend',sans-serif;font-weight:700;font-size:31px;margin:0;background:#F7DE3F;border-radius:30px;padding:8px 22px;display:inline-block}
+h2{font-family:'Lexend',sans-serif;font-weight:800;font-size:25px;margin:0 0 6px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 12px;font-weight:700;font-size:16px}
+.bar{flex:1 1 160px;height:12px;border:2px solid #111;border-radius:99px;background:#fff;overflow:hidden}
+.bar>i{display:block;height:100%;background:#2F9E5E;width:0;transition:width .3s}
+.card{background:#fff;border:3px solid #111;border-radius:20px;box-shadow:5px 5px 0 #111;padding:20px;margin-bottom:16px}
+.card.blue{background:#9BD3F5}.card.pink{background:#FBC1EF}.card.green{background:#B3FFB3}.card.yellow{background:#FFFF99}
+.q{font-family:'Lexend',sans-serif;font-weight:700;font-size:25px;line-height:1.3;margin:0 0 4px}
+.instr{font-size:17px;font-weight:700;margin:0 0 14px;line-height:1.4}
+.opts{display:grid;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:#fff;border:3px solid #111;border-radius:16px;padding:14px 16px;font-size:20px;font-weight:700;min-height:58px}
+.opt:hover:not(:disabled){background:#FFFF99}
+.opt .l{flex-shrink:0;width:36px;height:36px;border-radius:50%;border:2px solid #111;display:flex;align-items:center;justify-content:center;font-family:'Lexend',sans-serif;font-weight:800;background:#9BD3F5}
+.opt.sel{background:#FFFF99;outline:4px solid #2E8FDE;outline-offset:1px}
+.opt.ok{background:#B3FFB3}.opt.bad{background:#FFC9C9}.opt.done{opacity:.55}
+.opt:disabled{cursor:default}
+.fb{border:3px solid #111;border-radius:16px;padding:16px 18px;margin-top:14px;font-size:18px;line-height:1.5;font-weight:700}
+.fb.ok{background:#B3FFB3}.fb.bad{background:#FBC1EF}
+.fb b{font-family:'Lexend',sans-serif;font-size:21px;display:block;margin-bottom:4px}
+.fb a{color:#0B4F9C;font-weight:800}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.btn{background:#2E8FDE;color:#111;border:3px solid #111;border-radius:99px;padding:12px 28px;font-family:'Lexend',sans-serif;font-weight:700;font-size:20px;box-shadow:3px 3px 0 #111;min-height:48px}
+.btn.alt{background:#fff}.btn.go{background:#F7DE3F}
+.btn:disabled{opacity:.45;cursor:default}
+.item{font-family:'Lexend',sans-serif;font-weight:700;font-size:26px;text-align:center;background:#fff;border:3px dashed #111;border-radius:16px;padding:18px;margin-bottom:14px}
+.bins{display:grid;gap:12px}
+.bin{border:3px solid #111;border-radius:16px;padding:12px;min-height:120px;font-weight:700;font-size:18px;text-align:center}
+.bin h3{font-family:'Lexend',sans-serif;font-size:21px;margin:0 0 8px}
+.bin.a{background:#B3FFB3}.bin.b{background:#FBC1EF}
+.bin:hover:not(:disabled){outline:4px solid #2E8FDE}
+.chip{display:inline-block;background:#fff;border:2px solid #111;border-radius:99px;padding:5px 12px;margin:3px;font-size:15px;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cols .opt{font-size:17px}
+.pairnum{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:2px solid #111;display:flex;align-items:center;justify-content:center;font-family:'Lexend',sans-serif;font-weight:800;font-size:14px;background:#fff}
+.ord{display:grid;gap:10px}
+.ordi{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #111;border-radius:16px;padding:12px 14px;font-weight:700;font-size:19px}
+.ordi .n{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:2px solid #111;background:#F7DE3F;display:flex;align-items:center;justify-content:center;font-family:'Lexend',sans-serif;font-weight:800}
+.ordi .t{flex:1}
+.ordi.ok{background:#B3FFB3}.ordi.bad{background:#FFC9C9}
+.mv{width:44px;height:44px;border:2px solid #111;border-radius:12px;background:#9BD3F5;font-size:20px;font-weight:800}
+.mv:disabled{opacity:.3}
+.end{text-align:center}
+.big{font-family:'Lexend',sans-serif;font-weight:800;font-size:56px;margin:6px 0}
+.sr{position:absolute;left:-9999px}
+.sm{display:grid;gap:14px}
+.smr{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.3fr);align-items:center;gap:8px}
+.smq{border:3px solid #111;border-radius:16px;padding:12px 14px;font-family:'Lexend',sans-serif;font-weight:700;font-size:19px;line-height:1.3;display:flex;gap:10px;align-items:center}
+.smq .pairnum{background:#fff}
+.smline{height:4px;background:#111;border-radius:2px;opacity:.15}
+.smline.on{opacity:1}
+.smo{display:grid;gap:6px}
+.smo button{text-align:left;background:#fff;border:2px solid #111;border-radius:12px;padding:10px 14px;font-weight:700;font-size:17px;min-height:48px}
+.smo button:hover{background:#FFFF99}
+@media (max-width:560px){.smr{grid-template-columns:1fr}.smline{display:none}}
+.bins{grid-template-columns:repeat(var(--nb,2),minmax(0,1fr))}
+.multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.mo{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #111;border-radius:16px;padding:12px 14px;font-weight:800;font-size:19px;min-height:64px;text-align:left}
+.mo .ic{font-size:32px;line-height:1}
+.mo .bx{margin-left:auto;flex-shrink:0;width:30px;height:30px;border:3px solid #111;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.mo.on{background:#FFFF99}.mo.ok{background:#B3FFB3}.mo.bad{background:#FFC9C9}
+.mo .why{display:block;font-size:15px;font-weight:700;margin-top:4px}
+.task{background:#fff;border:3px dashed #111;border-radius:16px;padding:16px 18px;font-size:19px;font-weight:700;line-height:1.45;margin-bottom:14px}
+.ck{display:grid;gap:10px}
+.cki{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:3px solid #111;border-radius:16px;padding:10px 14px;font-weight:700;font-size:19px}
+.cki .t{flex:1 1 220px}
+.cki button{border:2px solid #111;border-radius:99px;padding:8px 14px;font-weight:800;font-size:16px;background:#fff;min-height:44px}
+.cki button.y{background:#B3FFB3}.cki button.n{background:#FFFF99}
+.model{background:#FFFF99;border:3px solid #111;border-radius:16px;padding:16px 18px;font-size:18px;font-weight:700;line-height:1.5;margin-top:12px}
+.mmform{display:grid;gap:12px}
+.mmrow{background:#fff;border:3px solid #111;border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.mmrow label{font-family:'Lexend',sans-serif;font-weight:800;font-size:18px}
+.mmrow input{font:inherit;font-size:19px;font-weight:700;border:2px solid #111;border-radius:12px;padding:10px 12px;width:100%;min-height:48px}
+.mmrow .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.emo{display:flex;flex-wrap:wrap;gap:6px}
+.emo button{width:44px;height:44px;border:2px solid #111;border-radius:10px;background:#fff;font-size:22px;padding:0}
+.emo button.on{background:#F7DE3F;outline:3px solid #2E8FDE}
+.mm{background:#fff;border:3px solid #111;border-radius:20px;padding:18px 10px;margin:14px 0;overflow-x:auto}
+.mmtop{display:flex;align-items:flex-start;justify-content:center;min-width:620px}
+.mmb{width:190px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mmb .box{width:190px;box-sizing:border-box;border:3px solid #111;border-radius:18px;padding:12px 8px;text-align:center;font-family:'Lexend',sans-serif;font-weight:800;font-size:19px;min-height:56px}
+.mmb .ex{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.mmb .ex span{background:#fff;border:2px solid #111;border-radius:99px;padding:4px 10px;font-weight:700;font-size:15px}
+.mmh{width:40px;height:5px;background:#111;margin-top:30px;flex-shrink:0}
+.mmc{width:200px;display:flex;flex-direction:column;align-items:center}
+.mmc .center{width:200px;box-sizing:border-box;background:#111;color:#fff;border-radius:999px;padding:16px 12px;text-align:center;font-family:'Lexend',sans-serif;font-weight:800;font-size:20px;min-height:60px}
+.mmv{width:5px;height:40px;background:#111}
+.empty{opacity:.45;font-style:italic}
+.fc{perspective:900px;max-width:520px;margin:10px auto}
+.fcin{position:relative;height:250px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fcin{transform:rotateY(180deg)}
+.fcf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #111;border-radius:22px;box-shadow:6px 6px 0 #111;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:'Lexend',sans-serif;font-weight:800;font-size:27px;line-height:1.25}
+.fcf small{font-family:'Comfortaa',sans-serif;font-size:15px;margin-bottom:10px;background:#fff;border:2px solid #111;border-radius:99px;padding:3px 12px}
+.fcf.front{background:#9BD3F5}.fcf.back{background:#B3FFB3;transform:rotateY(180deg)}
+.cmgrid{display:grid;gap:12px}
+.cmrow{background:#fff;border:3px solid #111;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cmrow h3{grid-column:1/-1;margin:0;font-family:'Lexend',sans-serif;font-size:18px}
+.cmrow label{font-weight:800;font-size:15px;display:grid;gap:4px}
+.cmrow input{font:inherit;font-size:18px;font-weight:700;border:2px solid #111;border-radius:12px;padding:10px 12px;min-height:48px;width:100%}
+.cmrow .f input{background:#E4F3FD}.cmrow .b input{background:#E9FFE9}
+.sumc{display:flex;gap:10px;align-items:center;background:#fff;border:3px solid #111;border-radius:14px;padding:10px 14px;font-weight:800;font-size:17px}
+.sumc.p{background:#FFFF99}.sumc.k{background:#B3FFB3}
+@media (max-width:560px){.mmrow .two,.cmrow{grid-template-columns:1fr}}
+.mf{background:#fff;border:3px solid #111;border-radius:20px;padding:16px 10px;overflow-x:auto}
+.mfg{display:grid;grid-template-columns:1fr 60px 1fr;grid-template-rows:auto auto auto;gap:10px 0;align-items:center;min-width:560px}
+.mfc{grid-column:2/3;grid-row:1/4;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.mfc div{writing-mode:horizontal-tb;background:#111;color:#fff;border-radius:999px;padding:16px 10px;text-align:center;font-family:'Lexend',sans-serif;font-weight:800;font-size:18px;width:150px;margin:0 -45px;position:relative;z-index:1}
+.mfs{display:flex;flex-direction:column;gap:6px;align-items:center}
+.slot{width:100%;max-width:250px;min-height:58px;border:3px dashed #111;border-radius:16px;background:#FFFF99;font-family:'Lexend',sans-serif;font-weight:800;font-size:19px;padding:8px}
+.slot.full{border-style:solid;background:#9BD3F5}.slot.ok{background:#B3FFB3;border-style:solid}.slot.bad{background:#FFC9C9;border-style:solid}
+.slot.sel{outline:4px solid #2E8FDE}
+.mfs .hint{font-size:15px;font-weight:700;background:#fff;border:2px solid #111;border-radius:99px;padding:3px 10px}
+.rub{background:#fff;border:3px solid #111;border-radius:18px;padding:16px;margin-bottom:14px}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:17px;margin-bottom:10px}
+.rh input{font:inherit;font-weight:700;border:2px solid #111;border-radius:10px;padding:6px 10px;min-width:260px}
+.nm{border-bottom:2px solid #111;padding:0 6px;font-weight:800}
+.rub table{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+.rub th{background:#111;color:#fff;font-family:'Lexend',sans-serif;padding:8px;font-size:15px;text-align:left}
+.rub td{border:2px solid #111;padding:8px;vertical-align:middle}
+.rub td small{font-size:13px;font-weight:700;color:#333}
+.rub td.c{text-align:center;font-weight:800;white-space:nowrap}
+.lv{display:inline-block;border:2px solid #111;border-radius:99px;padding:3px 10px;font-weight:800;font-size:14px}
+.leg{font-size:14px;font-weight:700;margin:10px 0 0}
+@media print{.noprint,.meta{display:none!important}body{background:#fff!important;zoom:1!important}.card{box-shadow:none}}
+@media (max-width:560px){.rub table{font-size:13px}.rub td.c{white-space:normal}}
+.tf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tfb{font-size:23px;min-height:74px;border-radius:18px}
+.tfb.v{background:#B3FFB3}.tfb.f{background:#FBC1EF}
+.tfb.pick{outline:5px solid #2E8FDE;outline-offset:2px}
+.para{background:#fff;border:3px solid #111;border-radius:16px;padding:16px 18px;font-size:21px;line-height:2.1;font-weight:700}
+.blank{display:inline-block;min-width:120px;border:2px dashed #111;background:#FFFF99;border-radius:10px;padding:0 10px;margin:0 2px;font-weight:800;font-size:19px;line-height:1.7;vertical-align:middle}
+.blank.full{border-style:solid;background:#9BD3F5}
+.blank.ok{background:#B3FFB3;border-style:solid}.blank.bad{background:#FFC9C9;border-style:solid}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.wchip{background:#fff;border:3px solid #111;border-radius:99px;padding:9px 18px;font-weight:800;font-size:19px;box-shadow:3px 3px 0 #111;min-height:44px}
+.wchip:disabled{opacity:.25;box-shadow:none}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.mc{min-height:110px;border:3px solid #111;border-radius:16px;font-weight:800;font-size:17px;line-height:1.3;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center}
+.mc.back{background-color:#F7DE3F;background-image:radial-gradient(#111 1.5px,transparent 1.5px);background-size:16px 16px;font-family:'Lexend',sans-serif;font-size:34px}
+.mc.back span{background:#F7DE3F;border:2px solid #111;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+.mc.s0{background:#9BD3F5}.mc.s1{background:#FBC1EF}
+.mc.found{background:#B3FFB3}
+.ws{display:grid;gap:3px;max-width:520px;margin:0 auto;user-select:none}
+.wc{aspect-ratio:1;border:2px solid #111;border-radius:8px;background:#fff;font-family:'Lexend',sans-serif;font-weight:800;font-size:20px;padding:0;display:flex;align-items:center;justify-content:center}
+.wc.start{background:#F7DE3F;outline:3px solid #2E8FDE}
+.wc.miss{background:#DDDDDD}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.words span{border:2px solid #111;border-radius:99px;padding:5px 14px;font-size:17px;font-weight:800;background:#fff}
+.words span.got{background:#B3FFB3;text-decoration:line-through}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="ttl"></h1>
+<div class="meta"><span id="step"></span><div class="bar" aria-hidden="true"><i id="prog"></i></div><span id="pts"></span></div>
+<main id="app" aria-live="polite"></main>
+</div>
+<script>
+/* ====== ENLACES DE REPASO ======
+Pega entre las comillas el enlace de cada página de tu Google Sites.
+Si lo dejas vacío, solo se muestra el texto del repaso. */
+const ENLACES = {
+"0.3": "",
+"1.1": "",
+"1.3": "",
+"1.4": ""
+};
+/* ====== CONTENIDO DE LA ACTIVIDAD ====== */
+const ACT = {"title": "Compruebo lo que observé", "next": "Presiona «Siguiente» para comenzar el Módulo 2.", "parts": [{"type": "quiz", "title": "Cuestionario de inicio", "color": "pink", "instr": "Contesta cinco preguntas. Puedes volver a los materiales si lo necesitas.", "questions": [{"q": "¿Qué le faltó a Mateo?", "options": ["Organizar sus tareas.", "Tener más tareas.", "Ver más videos."], "answer": 0, "ok": "Mateo no revisó sus pendientes ni preparó sus materiales.", "why": "A Mateo no le faltaban tareas: le faltó organizarlas. No revisó sus pendientes ni preparó sus materiales.", "repaso": {"page": "1.1", "text": "Repasa el video «La tarde de Mateo», Módulo 1, página 1.1."}}, {"q": "¿Qué le costó a Sofía?", "options": ["Recordar lo que leyó.", "Encontrar su libro.", "Entender a Daniel."], "answer": 0, "ok": "Sofía leyó, pero después no recordó todo.", "why": "Sofía sí tenía su libro y leyó varias páginas, pero después le costó recordar lo que leyó.", "repaso": {"page": "1.3", "text": "Repasa el audio «El examen de Sofía», Módulo 1, página 1.3."}}, {"q": "¿Qué te ayuda a organizar tus pendientes?", "options": ["Un calendario.", "Un mapa mental.", "Una tarjeta de estudio."], "answer": 0, "ok": "En un calendario puedes anotar cuándo hacer cada tarea.", "why": "El calendario te ayuda a decidir cuándo hacer cada tarea. El mapa mental sirve para organizar ideas y la tarjeta, para practicar con preguntas.", "repaso": {"page": "1.4", "text": "Repasa la infografía «Seis herramientas para estudiar», Módulo 1, página 1.4."}}, {"q": "¿Qué herramienta tiene ramas?", "options": ["El mapa mental.", "La tarjeta de estudio.", "El calendario."], "answer": 0, "ok": "El mapa mental tiene un tema en el centro y ramas con ideas.", "why": "El mapa mental tiene un tema en el centro y ramas con ideas. La tarjeta tiene pregunta y respuesta; el calendario, días y tareas.", "repaso": {"page": "1.4", "text": "Repasa la infografía «Seis herramientas para estudiar», Módulo 1, página 1.4."}}, {"q": "¿Qué haces si no entiendes algo del curso?", "options": ["Repaso el material.", "Paso a la siguiente página.", "Respondo al azar."], "answer": 0, "ok": "Puedes volver a ver los materiales todas las veces que necesites.", "why": "Si avanzas o respondes al azar, la duda se queda. Repasar el material te ayuda a entender; también puedes pedir ayuda.", "repaso": {"page": "0.3", "text": "Repasa el tutorial de navegación, Módulo 0, página 0.3."}}]}], "id": "1.5"};
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const L = 'ABCDEFG';
+let steps = [], cur = 0, score = 0, total = 0, stepStart = 0, CR = {}, EXTRA = {};
+function repaso(r) {
+if (!r) return '';
+const url = ENLACES[r.page];
+const txt = esc(r.text);
+return '<br>📚 ' + (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${txt}</a>` : txt);
+}
+function build() {
+steps = []; total = 0; score = 0; cur = 0; CR = {}; EXTRA = {};
+if (ACT.mode === 'rubric') return rubricPage();
+ACT.parts.forEach((p, pi) => {
+if (p.type === 'quiz') p.questions.forEach((q, qi) => { steps.push({ p, pi, q, qi, n: p.questions.length }); total++; });
+else if (p.type === 'classify' || p.type === 'truefalse') shuffle(p.items).forEach((it, qi) => { steps.push({ p, pi, it, qi, n: p.items.length }); total++; });
+else if (p.type === 'complete') { steps.push({ p, pi, qi: 0, n: 1 }); total += (p.text.match(/\[\[/g) || []).length; }
+else if (p.type === 'selfmatch' || p.type === 'checklist' || p.type === 'mindmap' || p.type === 'cardmaker') { steps.push({ p, pi, qi: 0, n: 1 }); }
+else if (p.type === 'multi') { steps.push({ p, pi, qi: 0, n: 1 }); total += p.options.length; }
+else if (p.type === 'mapfill') { steps.push({ p, pi, qi: 0, n: 1 }); total += p.branches.length; }
+else if (p.type === 'wordsearch') { steps.push({ p, pi, qi: 0, n: 1 }); total += p.words.length; }
+else { steps.push({ p, pi, qi: 0, n: 1 }); total += (p.type === 'match' || p.type === 'memory') ? p.pairs.length : p.items.length; }
+});
+$('#ttl').textContent = ACT.title;
+render();
+}
+function head(s) {
+$('#step').textContent = `Parte ${s.pi + 1} de ${ACT.parts.length}` + (s.n > 1 ? ` · ${s.qi + 1} de ${s.n}` : '');
+$('#prog').style.width = (cur / steps.length * 100) + '%';
+$('#pts').textContent = total ? `⭐ ${score} / ${total}` : '';
+}
+function nextBtn(label) {
+return `<div class="row"><button class="btn go" id="nx">${label || (cur + 1 < steps.length ? 'Siguiente →' : (total ? 'Ver mi resultado' : 'Terminar'))}</button></div>`;
+}
+function stepMax(s) {
+const p = s.p, t = p.type;
+if (t === 'quiz' || t === 'classify' || t === 'truefalse') return 1;
+if (t === 'complete') return (p.text.match(/\[\[/g) || []).length;
+if (t === 'multi') return p.options.length;
+if (t === 'mapfill') return p.branches.length;
+if (t === 'wordsearch') return p.words.length;
+if (t === 'match' || t === 'memory') return p.pairs.length;
+if (t === 'order') return p.items.length;
+return 0;
+}
+function record(s) {
+const m = stepMax(s), c = (s.q && s.q.crit) || s.p.crit || ACT.crit;
+if (m && c) { const r = CR[c] || (CR[c] = [0, 0]); r[0] += Math.min(m, score - stepStart); r[1] += m; }
+}
+const KEY = 'aprendo_a_estudiar_resultados';
+function loadRes() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+function saveRes() {
+if (!ACT.id) return;
+try { const r = loadRes(); r[ACT.id] = { c: CR, s: score, t: total, x: EXTRA, d: Date.now() }; localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {}
+}
+function bindNext() { const b = $('#nx'); b.onclick = () => { record(steps[cur]); cur++; render(); }; b.focus(); }
+function render() {
+if (cur >= steps.length) return finish();
+const s = steps[cur]; head(s); stepStart = score;
+const intro = s.qi === 0 ? `<h2>${esc(s.p.title)}</h2><p class="instr">${esc(s.p.instr || '')}</p>` : `<h2>${esc(s.p.title)}</h2>`;
+if (s.p.type === 'quiz') quiz(s, intro);
+else if (s.p.type === 'classify') classify(s, intro);
+else if (s.p.type === 'match') match(s, intro);
+else if (s.p.type === 'truefalse') truefalse(s, intro);
+else if (s.p.type === 'complete') complete(s, intro);
+else if (s.p.type === 'memory') memory(s, intro);
+else if (s.p.type === 'wordsearch') wordsearch(s, intro);
+else if (s.p.type === 'selfmatch') selfmatch(s, intro);
+else if (s.p.type === 'multi') multi(s, intro);
+else if (s.p.type === 'checklist') checklist(s, intro);
+else if (s.p.type === 'mindmap') mindmap(s, intro);
+else if (s.p.type === 'cardmaker') cardmaker(s, intro);
+else if (s.p.type === 'mapfill') mapfill(s, intro);
+else order(s, intro);
+}
+function done(s, html) { $('#fb').innerHTML = html; $('#fb').insertAdjacentHTML('beforeend', nextBtn()); head(s); bindNext(); }
+function truefalse(s, intro) {
+const p = s.p, it = s.it;
+app.innerHTML = `<div class="card ${p.color || 'green'}">${intro}<div class="item">${esc(it.t)}</div><p class="instr" style="margin:0">¿Es verdadero o falso?</p></div>
+<div class="tf"><button class="btn tfb v" data-v="1">✔ Verdadero</button><button class="btn tfb f" data-v="0">✘ Falso</button></div><div id="fb"></div>`;
+app.querySelectorAll('.tfb').forEach(b => b.onclick = () => {
+const ok = (b.dataset.v === '1') === it.v; if (ok) score++;
+app.querySelectorAll('.tfb').forEach(x => x.disabled = true); b.classList.add('pick');
+done(s, ok ? `<div class="fb ok"><b>¡Correcto! 🎉</b>${esc(it.why)}</div>`
+: `<div class="fb bad"><b>Casi… es ${it.v ? 'verdadero' : 'falso'}.</b>${esc(it.why)}${repaso(p.repaso)}</div>`);
+});
+}
+function complete(s, intro) {
+const p = s.p, parts = p.text.split(/\[\[(.+?)\]\]/), ans = parts.filter((x, i) => i % 2);
+const bank = shuffle(ans.concat(p.extra || []).map((t, i) => ({ t, i })));
+const fill = ans.map(() => null); let sel = null;
+function draw(checked) {
+let k = -1;
+const para = parts.map((x, i) => {
+if (i % 2 === 0) return esc(x);
+k++; const f = fill[k];
+const cls = checked ? (f !== null && bank[f].t === ans[k] ? 'ok' : 'bad') : (f !== null ? 'full' : '');
+return `<button class="blank ${cls}" data-k="${k}" ${checked ? 'disabled' : ''} style="${sel === k && !checked ? 'outline:3px solid #2E8FDE' : ''}">${f !== null ? esc(bank[f].t) : '&nbsp;'}</button>`;
+}).join('');
+const used = fill.filter(x => x !== null);
+app.innerHTML = `<div class="card ${p.color || 'yellow'}">${intro}<p class="instr" style="margin:0">Toca una palabra para ponerla en el siguiente espacio. Toca un espacio para quitarla.</p></div>
+<div class="para">${para}</div>
+${checked ? '' : `<div class="bank">${bank.map((w, i) => `<button class="wchip" data-w="${i}" ${used.includes(i) ? 'disabled' : ''}>${esc(w.t)}</button>`).join('')}</div>
+<div class="row"><button class="btn" id="chk" ${used.length < ans.length ? 'disabled' : ''}>Comprobar</button></div>`}<div id="fb"></div>`;
+if (checked) return;
+app.querySelectorAll('.blank').forEach(b => b.onclick = () => { const k = +b.dataset.k; if (fill[k] !== null) { fill[k] = null; sel = k; } else sel = k; draw(); });
+app.querySelectorAll('.wchip').forEach(b => b.onclick = () => {
+let k = sel !== null && fill[sel] === null ? sel : fill.indexOf(null); if (k < 0) return;
+fill[k] = +b.dataset.w; sel = null; draw();
+});
+$('#chk').onclick = () => {
+const good = fill.filter((f, k) => bank[f].t === ans[k]).length; score += good; draw(true);
+const wrong = ans.filter((a, k) => bank[fill[k]].t !== a);
+done(s, wrong.length === 0 ? `<div class="fb ok"><b>¡Completaste todo bien! 🎉</b>${esc(p.why || '')}</div>`
+: `<div class="fb bad"><b>Tienes ${good} de ${ans.length}. Las palabras que faltaban:</b>${wrong.map(a => '• ' + esc(a)).join('<br>')}<br>${esc(p.why || '')}${repaso(p.repaso)}</div>`);
+};
+}
+draw();
+}
+function memory(s, intro) {
+const p = s.p, cards = shuffle(p.pairs.flatMap((x, i) => [{ t: x[0], i, sd: 0 }, { t: x[1], i, sd: 1 }]));
+let open = [], found = new Set(), tries = 0, lock = false;
+function draw() {
+app.innerHTML = `<div class="card ${p.color || 'blue'}">${intro}<p class="instr" style="margin:0">Voltea dos tarjetas. Si son pareja, se quedan descubiertas. Intentos: <b>${tries}</b> · Parejas: <b>${found.size} de ${p.pairs.length}</b></p></div>
+<div class="mem">${cards.map((c, k) => { const up = found.has(c.i) || open.includes(k);
+return `<button class="mc ${up ? (found.has(c.i) ? 'found' : 's' + c.sd) : 'back'}" data-k="${k}" ${found.has(c.i) ? 'disabled' : ''} aria-label="${up ? esc(c.t) : 'Tarjeta tapada'}">${up ? esc(c.t) : '<span>?</span>'}</button>`; }).join('')}</div><div id="fb"></div>`;
+app.querySelectorAll('.mc').forEach(b => b.onclick = () => {
+const k = +b.dataset.k; if (lock || open.includes(k) || found.has(cards[k].i)) return;
+open.push(k);
+if (open.length === 2) {
+tries++; const [a, c] = open.map(x => cards[x]);
+if (a.i === c.i) { found.add(a.i); open = []; }
+else { lock = true; draw(); setTimeout(() => { open = []; lock = false; draw(); }, 1200); return; }
+}
+draw();
+if (found.size === p.pairs.length) {
+score += p.pairs.length;
+done(s, `<div class="fb ok"><b>¡Encontraste las ${p.pairs.length} parejas en ${tries} intentos! 🎉</b>${p.pairs.map(x => `• ${esc(x[0])} → ${esc(x[1])}`).join('<br>')}</div>`);
+}
+});
+}
+draw();
+}
+function multi(s, intro) {
+const p = s.p, opts = shuffle(p.options), on = opts.map(() => false);
+function draw(checked) {
+app.innerHTML = `<div class="card ${p.color || 'yellow'}">${intro}${p.prompt ? `<p class="q">${esc(p.prompt)}</p>` : ''}<p class="instr" style="margin:6px 0 0">Toca <b>todas</b> las opciones correctas y luego presiona «Comprobar».</p></div>
+<div class="multi">${opts.map((o, k) => { const cls = checked ? ((on[k] === o.ok) ? 'ok' : 'bad') : (on[k] ? 'on' : '');
+return `<button class="mo ${cls}" data-k="${k}" aria-pressed="${on[k]}" ${checked ? 'disabled' : ''}>${o.icon ? `<span class="ic" aria-hidden="true">${o.icon}</span>` : ''}<span>${esc(o.t)}${checked ? `<span class="why">${o.ok ? '✔ ' : '✘ '}${esc(o.why || '')}</span>` : ''}</span><span class="bx" aria-hidden="true">${on[k] ? '✔' : ''}</span></button>`; }).join('')}</div>
+<div id="fb"></div>${checked ? '' : `<div class="row"><button class="btn" id="chk" ${on.includes(true) ? '' : 'disabled'}>Comprobar</button></div>`}`;
+if (checked) return;
+app.querySelectorAll('.mo').forEach(b => b.onclick = () => { const k = +b.dataset.k; on[k] = !on[k]; draw(); app.querySelector(`.mo[data-k="${k}"]`).focus(); });
+$('#chk').onclick = () => {
+const good = opts.filter((o, k) => on[k] === o.ok).length; score += good; draw(true);
+const right = opts.filter(o => o.ok).map(o => o.t).join(', ');
+done(s, good === opts.length ? `<div class="fb ok"><b>¡Perfecto! 🎉</b>${esc(p.why || '')}</div>`
+: `<div class="fb bad"><b>Tienes ${good} de ${opts.length}. Las correctas eran: ${esc(right)}.</b>${esc(p.why || '')}${repaso(p.repaso)}</div>`);
+};
+}
+draw();
+}
+function checklist(s, intro) {
+const p = s.p, ans = p.items.map(() => null); let showModel = false;
+function draw(fin) {
+app.innerHTML = `<div class="card ${p.color || 'green'}">${intro}</div>
+<div class="task">✏️ ${esc(p.task)}</div>
+${p.model ? `${fin ? '' : `<div class="row" style="justify-content:flex-start;margin:0 0 10px"><button class="btn alt" id="mdl">${showModel ? 'Ocultar el ejemplo' : '👀 Ver un ejemplo'}</button></div>`}${showModel || fin ? `<div class="model"><b>Ejemplo:</b><br>${p.model.map(esc).join('<br>')}</div>` : ''}` : ''}
+<h2 style="margin-top:16px">Reviso mi trabajo</h2>
+<div class="ck">${p.items.map((it, k) => `<div class="cki"><span class="t">${esc(it)}</span>${fin ? `<b>${ans[k] ? '✔ Sí' : '⏳ Todavía no'}</b>` : `<button class="${ans[k] === true ? 'y' : ''}" data-k="${k}" data-v="1" aria-pressed="${ans[k] === true}">✔ Sí</button><button class="${ans[k] === false ? 'n' : ''}" data-k="${k}" data-v="0" aria-pressed="${ans[k] === false}">⏳ Todavía no</button>`}</div>`).join('')}</div>
+<div id="fb"></div>${fin ? '' : `<div class="row"><button class="btn" id="chk" ${ans.includes(null) ? 'disabled' : ''}>Listo</button></div>`}`;
+if (fin) return;
+if (p.model) $('#mdl').onclick = () => { showModel = !showModel; draw(); };
+app.querySelectorAll('.cki button').forEach(b => b.onclick = () => { ans[+b.dataset.k] = b.dataset.v === '1'; draw(); });
+$('#chk').onclick = () => {
+EXTRA.indep = 1; EXTRA.ck = [ans.filter(x => x).length, ans.length];
+draw(true);
+const miss = p.items.filter((x, k) => !ans[k]);
+done(s, miss.length === 0 ? `<div class="fb ok"><b>¡Excelente trabajo! 🎉</b>${esc(p.okMsg || 'Revisaste todos los puntos.')}</div>`
+: `<div class="fb ok" style="background:#FFFF99"><b>¡Vas muy bien! Te falta:</b>${miss.map(m => '• ' + esc(m)).join('<br>')}<br>${esc(p.tip || 'Revisa el ejemplo y complétalo cuando puedas.')}${repaso(p.repaso)}</div>`);
+};
+}
+draw();
+}
+function mindmap(s, intro) {
+const p = s.p, NB = 3, EX = 2, BC = ['#FBC1EF', '#9BD3F5', '#B3FFB3'];
+const EMO = p.emojis || ['🐶', '🐟', '🐦', '🌳', '🌸', '🚗', '⚽', '🍎', '⭐', '🏠', '📚', '🎨'];
+const st = p._st || (p._st = { c: '', b: Array.from({ length: NB }, () => ({ n: '', e: '', x: Array(EX).fill('') })) });
+const val = t => esc(t.trim());
+function mapHtml() {
+const br = k => { const b = st.b[k]; const ex = b.x.filter(x => x.trim());
+return `<div class="mmb"><div class="box" style="background:${BC[k]}">${b.e ? b.e + ' ' : ''}${b.n.trim() ? val(b.n) : `<span class="empty">Rama ${k + 1}</span>`}</div><div class="ex">${ex.length ? ex.map(x => `<span>${val(x)}</span>`).join('') : '<span class="empty">ejemplos</span>'}</div></div>`; };
+return `<div class="mmtop">${br(0)}<div class="mmh"></div><div class="mmc"><div class="center">${st.c.trim() ? val(st.c) : '<span class="empty" style="color:#fff">Tema</span>'}</div><div class="mmv"></div>${br(2)}</div><div class="mmh"></div>${br(1)}</div>`;
+}
+const checks = () => [
+['Escribí el tema en el centro.', !!st.c.trim()],
+['Hice tres ramas.', st.b.every(b => b.n.trim())],
+['Cada rama tiene una idea y un dibujo.', st.b.every(b => b.n.trim() && b.e)],
+['Agregué ejemplos en cada rama.', st.b.every(b => b.x.some(x => x.trim()))],
+];
+function draw(phase) {
+if (phase === 'review') {
+const ck = checks(), allOk = ck.every(c => c[1]);
+app.innerHTML = `<div class="card ${p.color || 'green'}">${intro}<p class="instr" style="margin:0">Así quedó tu mapa mental. Revisa la lista y compáralo con el ejemplo.</p></div>
+<div class="mm" id="mm">${mapHtml()}</div>
+<h2>Reviso mi mapa</h2><div class="ck">${ck.map(c => `<div class="cki"><span class="t">${esc(c[0])}</span><b>${c[1] ? '✔ Sí' : '⏳ Todavía no'}</b></div>`).join('')}
+<div class="cki"><span class="t">Cada ejemplo corresponde a su rama.</span><button data-v="1" class="${st.self === true ? 'y' : ''}">✔ Sí</button><button data-v="0" class="${st.self === false ? 'n' : ''}">⏳ Todavía no</button></div></div>
+${p.model ? `<div class="model"><b>Ejemplo:</b><br>${p.model.map(esc).join('<br>')}</div>` : ''}
+<div class="row"><button class="btn alt" id="edit">✏️ Cambiar mi mapa</button><button class="btn alt" id="dl">💾 Guardar imagen</button><button class="btn go" id="ok" ${st.self === undefined ? 'disabled' : ''}>Terminar</button></div><div id="fb"></div>`;
+app.querySelectorAll('.cki button').forEach(b => b.onclick = () => { st.self = b.dataset.v === '1'; draw('review'); });
+$('#edit').onclick = () => draw('edit');
+$('#dl').onclick = () => savePng();
+$('#ok').onclick = () => {
+EXTRA.indep = 1;
+const miss = ck.filter(c => !c[1]).map(c => c[0]).concat(st.self ? [] : ['Cada ejemplo corresponde a su rama.']);
+app.querySelectorAll('#edit,#dl,#ok').forEach(b => b.remove());
+done(s, miss.length === 0 && allOk ? `<div class="fb ok"><b>¡Tu mapa mental está completo! 🎉</b>${esc(p.okMsg || '')} Puedes guardarlo como imagen o tomar una captura de pantalla para entregarlo.</div>`
+: `<div class="fb ok" style="background:#FFFF99"><b>¡Vas muy bien! Te falta:</b>${miss.map(m => '• ' + esc(m)).join('<br>')}<br>Puedes volver a intentarlo para mejorarlo.${repaso(p.repaso)}</div>`);
+};
+return;
+}
+app.innerHTML = `<div class="card ${p.color || 'green'}">${intro}<p class="instr" style="margin:0">${esc(p.task || 'Escribe tu tema, tus tres ramas y sus ejemplos. Tu mapa se va armando abajo.')}</p></div>
+<div class="mmform">
+<div class="mmrow"><label for="mc">🧠 Tema del centro</label><input id="mc" maxlength="28" placeholder="${esc(p.suggest || 'Ejemplo: Los animales')}" value="${esc(st.c)}"></div>
+${st.b.map((b, k) => `<div class="mmrow" style="background:${BC[k]}"><label for="b${k}">Rama ${k + 1}</label><input id="b${k}" data-b="${k}" maxlength="20" placeholder="Idea de la rama ${k + 1}" value="${esc(b.n)}">
+<div class="emo" role="group" aria-label="Dibujo de la rama ${k + 1}">${EMO.map(e => `<button data-k="${k}" data-e="${e}" class="${b.e === e ? 'on' : ''}" aria-label="Dibujo ${e}" aria-pressed="${b.e === e}">${e}</button>`).join('')}</div>
+<div class="two">${b.x.map((x, j) => `<input data-x="${k}" data-j="${j}" maxlength="18" placeholder="Ejemplo ${j + 1}" value="${esc(x)}" aria-label="Ejemplo ${j + 1} de la rama ${k + 1}">`).join('')}</div></div>`).join('')}
+</div>
+<h2 style="margin-top:16px">Mi mapa mental</h2><div class="mm" id="mm">${mapHtml()}</div>
+<div class="row"><button class="btn" id="rev">Revisar mi mapa</button></div><div id="fb"></div>`;
+const upd = () => { $('#mm').innerHTML = mapHtml(); };
+$('#mc').oninput = e => { st.c = e.target.value; upd(); };
+app.querySelectorAll('[data-b]').forEach(i => i.oninput = e => { st.b[+i.dataset.b].n = e.target.value; upd(); });
+app.querySelectorAll('[data-x]').forEach(i => i.oninput = e => { st.b[+i.dataset.x].x[+i.dataset.j] = e.target.value; upd(); });
+app.querySelectorAll('.emo button').forEach(b => b.onclick = () => {
+const k = +b.dataset.k; st.b[k].e = st.b[k].e === b.dataset.e ? '' : b.dataset.e;
+b.parentNode.querySelectorAll('button').forEach(x => { const on = x.dataset.e === st.b[k].e; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); upd(); });
+$('#rev').onclick = () => { draw('review'); window.scrollTo(0, 0); };
+}
+function savePng() {
+const W = 1000, H = 620, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.strokeStyle = '#111'; g.lineWidth = 6;
+const pos = [[180, 200], [820, 200], [500, 440]], cx = 500, cy = 200;
+pos.forEach(([x, y]) => { g.beginPath(); g.moveTo(cx, cy); g.lineTo(x, y); g.stroke(); });
+const rr = (x, y, w, h, r, fill) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fillStyle = fill; g.fill(); g.lineWidth = 4; g.stroke(); };
+g.textAlign = 'center'; g.textBaseline = 'middle';
+rr(cx - 150, cy - 45, 300, 90, 45, '#111'); g.fillStyle = '#fff'; g.font = 'bold 30px Lexend, sans-serif'; g.fillText(st.c.trim() || 'Tema', cx, cy, 280);
+st.b.forEach((b, k) => { const [x, y] = pos[k];
+rr(x - 130, y - 40, 260, 80, 22, BC[k]); g.fillStyle = '#111'; g.font = 'bold 26px Lexend, sans-serif'; g.fillText(((b.e ? b.e + ' ' : '') + (b.n.trim() || 'Rama ' + (k + 1))), x, y, 240);
+g.font = 'bold 22px Comfortaa, sans-serif'; b.x.filter(t => t.trim()).forEach((t, j) => g.fillText('• ' + t.trim(), x, y + 72 + j * 32, 260)); });
+g.font = 'bold 20px Comfortaa, sans-serif'; g.fillStyle = '#555'; g.fillText('Mi mapa mental · Aprendo a estudiar', W / 2, H - 24);
+try { const a = document.createElement('a'); a.download = 'mi-mapa-mental.png'; a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); }
+catch (e) {}
+const fb = $('#fb'); if (fb) fb.innerHTML = '<div class="fb ok" style="background:#9BD3F5"><b>💾 Guardar mi mapa</b>Si no se descargó la imagen, toma una captura de pantalla de tu mapa.</div>';
+}
+draw('edit');
+}
+function cardmaker(s, intro) {
+const p = s.p, N = p.n || 3;
+const st = p._st || (p._st = { cards: Array.from({ length: N }, () => ({ f: '', b: '' })) });
+if (p.cards) st.cards = p.cards.map(c => ({ f: c[0], b: c[1] }));
+let queue = [], qi = 0, flipped = false, need = new Set(), knew = new Set();
+function create() {
+app.innerHTML = `<div class="card ${p.color || 'green'}">${intro}<p class="instr" style="margin:0">${esc(p.task || 'Escribe tres tarjetas: una pregunta al frente y su respuesta atrás.')}</p></div>
+${p.model ? `<div class="model" style="margin:0 0 12px"><b>Ejemplo:</b><br>${p.model.map(esc).join('<br>')}</div>` : ''}
+<div class="cmgrid">${st.cards.map((c, k) => `<div class="cmrow"><h3>🃏 Tarjeta ${k + 1}</h3>
+<label class="f">Frente (pregunta)<input data-k="${k}" data-s="f" maxlength="70" placeholder="¿…?" value="${esc(c.f)}"></label>
+<label class="b">Reverso (respuesta)<input data-k="${k}" data-s="b" maxlength="40" placeholder="Respuesta" value="${esc(c.b)}"></label></div>`).join('')}</div>
+<div class="row"><button class="btn" id="go" disabled>¡A practicar! →</button></div><div id="fb"></div>`;
+const ok = () => st.cards.every(c => c.f.trim() && c.b.trim());
+app.querySelectorAll('.cmrow input').forEach(i => i.oninput = e => { st.cards[+i.dataset.k][i.dataset.s] = e.target.value; $('#go').disabled = !ok(); });
+$('#go').disabled = !ok();
+$('#go').onclick = () => { queue = st.cards.map((c, k) => k); qi = 0; need = new Set(); practice(); };
+}
+function practice() {
+if (qi >= queue.length) return summary();
+const k = queue[qi], c = st.cards[k]; flipped = false;
+app.innerHTML = `<div class="card ${p.color || 'green'}"><h2>${esc(p.cards ? p.title : 'Practico mis tarjetas')}</h2><p class="instr" style="margin:0">Tarjeta ${qi + 1} de ${queue.length}. Lee la pregunta e intenta responder <b>sin mirar</b>. Luego voltea la tarjeta.</p></div>
+<div class="fc" id="fc"><div class="fcin"><div class="fcf front"><small>FRENTE</small>${esc(c.f)}</div><div class="fcf back"><small>REVERSO</small>${esc(c.b)}</div></div></div>
+<div class="row" id="acts" style="justify-content:center"><button class="btn go" id="flip">🔄 Voltear y comprobar</button></div><div id="fb"></div>`;
+$('#flip').onclick = () => {
+$('#fc').classList.add('flip');
+$('#acts').innerHTML = `<p class="q" style="font-size:20px;width:100%;text-align:center;margin:0 0 6px">¿Tu respuesta fue correcta?</p><button class="btn" style="background:#B3FFB3" id="yes">✔ Sí, la sabía</button><button class="btn" style="background:#FFFF99" id="no">🔁 Necesito practicarla</button>`;
+$('#yes').onclick = () => { knew.add(k); need.delete(k); qi++; practice(); };
+$('#no').onclick = () => { need.add(k); qi++; practice(); };
+$('#yes').focus();
+};
+$('#flip').focus();
+}
+function summary() {
+app.innerHTML = `<div class="card ${p.color || 'green'}"><h2>Mis tarjetas</h2><p class="instr" style="margin:0">${need.size ? 'Marcaste ' + need.size + ' tarjeta' + (need.size > 1 ? 's' : '') + ' para practicar más.' : '¡Sabías todas tus tarjetas!'}</p></div>
+<div class="ck">${st.cards.map((c, k) => `<div class="sumc ${need.has(k) ? 'p' : 'k'}">${need.has(k) ? '🔁' : '✔'} <span>${esc(c.f)} → ${esc(c.b)}${need.has(k) && p.repasos && p.repasos[k] ? repaso(p.repasos[k]) : ''}</span></div>`).join('')}</div>
+<div class="row">${need.size ? '<button class="btn go" id="again2">🔁 Practicar las marcadas</button>' : ''}${p.cards ? '' : '<button class="btn alt" id="edit">✏️ Cambiar mis tarjetas</button>'}<button class="btn" id="fin">Terminar</button></div><div id="fb"></div>`;
+if (need.size) $('#again2').onclick = () => { queue = [...need]; qi = 0; need = new Set(); practice(); };
+if (!p.cards) $('#edit').onclick = create;
+$('#fin').onclick = () => {
+EXTRA.indep = 1;
+app.querySelectorAll('#again2,#edit,#fin').forEach(b => b.remove());
+done(s, `<div class="fb ok"><b>${esc(p.doneTitle || '¡Ya sabes crear y practicar tus tarjetas! 🎉')}</b>${need.size ? 'Recuerda volver a practicar más tarde las tarjetas marcadas con 🔁.' : 'Practicar seguido te ayuda a recordar.'}${p.cards ? '' : ' Puedes tomar una captura de pantalla para entregar tu evidencia.'}</div>`);
+};
+}
+if (p.cards) { queue = st.cards.map((c, k) => k); practice(); } else create();
+}
+function mapfill(s, intro) {
+const p = s.p, B = p.branches, bank = shuffle(B.map(b => b.label).concat(p.extra || []));
+const fill = B.map(() => null); let sel = null;
+function draw(checked) {
+const slot = k => { const f = fill[k]; const cls = checked ? (f !== null && bank[f] === B[k].label ? 'ok' : 'bad') : (f !== null ? 'full' : '');
+return `<div class="mfs"><button class="slot ${cls} ${sel === k && !checked ? 'sel' : ''}" data-k="${k}" ${checked ? 'disabled' : ''} aria-label="Rama ${k + 1}">${checked && !(f !== null && bank[f] === B[k].label) ? esc(B[k].label) : (f !== null ? esc(bank[f]) : '?')}</button><span class="hint">${esc(B[k].hint)}</span></div>`; };
+const used = fill.filter(x => x !== null);
+app.innerHTML = `<div class="card ${p.color || 'blue'}">${intro}<p class="instr" style="margin:0">Toca una etiqueta y luego la rama donde va. Las pistas debajo de cada rama te ayudan. Toca una rama llena para quitar su etiqueta.</p></div>
+<div class="mf"><div class="mfg"><div style="grid-column:1;grid-row:1">${slot(0)}</div><div style="grid-column:3;grid-row:1">${slot(1)}</div>
+<div class="mfc"><div>${esc(p.center)}</div></div>
+<div style="grid-column:1;grid-row:3">${slot(2)}</div><div style="grid-column:3;grid-row:3">${slot(3)}</div></div></div>
+${checked ? '' : `<div class="bank">${bank.map((w, i) => `<button class="wchip" data-w="${i}" ${used.includes(i) ? 'disabled' : ''} style="${sel === 'w' + i ? 'outline:4px solid #2E8FDE' : ''}">${esc(w)}</button>`).join('')}</div>
+<div class="row"><button class="btn" id="chk" ${used.length < B.length ? 'disabled' : ''}>Comprobar</button></div>`}<div id="fb"></div>`;
+if (checked) return;
+app.querySelectorAll('.slot').forEach(b => b.onclick = () => {
+const k = +b.dataset.k;
+if (fill[k] !== null) { fill[k] = null; sel = null; return draw(); }
+if (typeof sel === 'string') { fill[k] = +sel.slice(1); sel = null; return draw(); }
+sel = k; draw();
+});
+app.querySelectorAll('.wchip').forEach(b => b.onclick = () => {
+const w = +b.dataset.w;
+if (typeof sel === 'number' && fill[sel] === null) { fill[sel] = w; sel = null; return draw(); }
+sel = sel === 'w' + w ? null : 'w' + w; draw();
+});
+$('#chk').onclick = () => {
+const good = fill.filter((f, k) => bank[f] === B[k].label).length; score += good; draw(true);
+done(s, good === B.length ? `<div class="fb ok"><b>¡Tu mapa está completo! 🎉</b>${esc(p.why || '')}</div>`
+: `<div class="fb bad"><b>Tienes ${good} de ${B.length}. Así queda el mapa completo:</b>${B.map(b => `• ${esc(b.label)} (${esc(b.hint)})`).join('<br>')}<br>${esc(p.why || '')}${repaso(p.repaso)}</div>`);
+};
+}
+draw();
+}
+function selfmatch(s, intro) {
+const p = s.p, pick = p.items.map(() => null);
+const col = ['#9BD3F5', '#FBC1EF', '#B3FFB3', '#FFFF99', '#D9C8FF', '#FFD3A8'];
+function draw(fin) {
+app.innerHTML = `<div class="card ${p.color || 'blue'}">${intro}<p class="instr" style="margin:0">Une cada situación con lo que <b>tú</b> haces: toca la opción que más se parezca a ti. Puedes cambiarla cuando quieras.</p></div>
+<div class="sm">${p.items.map((it, k) => `<div class="smr"><div class="smq" style="background:${col[k % 6]}"><span class="pairnum">${k + 1}</span><span>${esc(it.s)}</span></div>
+<div class="smline ${pick[k] !== null ? 'on' : ''}" aria-hidden="true"></div>
+<div class="smo" role="group" aria-label="${esc(it.s)}">${it.options.map((o, j) => `<button data-k="${k}" data-j="${j}" aria-pressed="${pick[k] === j}" style="${pick[k] === j ? 'background:' + col[k % 6] + ';border-width:3px' : ''}" ${fin ? 'disabled' : ''}>${pick[k] === j ? `<span class="pairnum" style="display:inline-flex;width:24px;height:24px;margin-right:8px;vertical-align:middle">${k + 1}</span>` : ''}${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>
+<div id="fb"></div>${fin ? '' : `<div class="row"><button class="btn" id="chk" ${pick.includes(null) ? 'disabled' : ''}>Listo</button></div>`}`;
+if (fin) return;
+app.querySelectorAll('.smo button').forEach(b => b.onclick = () => { pick[+b.dataset.k] = +b.dataset.j; draw(); app.querySelector(`[data-k="${b.dataset.k}"][data-j="${b.dataset.j}"]`).focus(); });
+$('#chk').onclick = () => {
+EXTRA.picks = pick.slice();
+draw(true);
+done(s, `<div class="fb ok"><b>${esc(p.doneTitle || '¡Gracias!')}</b>${p.items.map((it, k) => `• <u>${esc(it.s)}</u>: ${esc(it.options[pick[k]])}<br>${(it.tips ? it.tips[pick[k]] : it.tip) ? `&nbsp;&nbsp;👉 ${esc(it.tips ? it.tips[pick[k]] : it.tip)}${it.repasoFor && it.repasoFor[pick[k]] ? repaso(it.repasoFor[pick[k]]) : ''}` : ''}`).join('<br>')}<br><br>${esc(p.doneMsg || '')}</div>`);
+};
+}
+draw();
+}
+function wordsearch(s, intro) {
+const p = s.p, norm = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s/g, '').toUpperCase();
+const W = p.words.map(w => ({ show: w, n: norm(w) }));
+const N = Math.max(p.size || 10, ...W.map(w => w.n.length));
+let grid, pos;
+for (let tries = 0; tries < 100; tries++) {
+grid = Array.from({ length: N }, () => Array(N).fill('')); pos = []; let ok = true;
+for (const w of W.slice().sort((a, b) => b.n.length - a.n.length)) {
+let placed = false;
+for (let t = 0; t < 300 && !placed; t++) {
+const d = Math.random() < .5 ? [0, 1] : [1, 0], r = Math.floor(Math.random() * (N - d[0] * (w.n.length - 1))), c = Math.floor(Math.random() * (N - d[1] * (w.n.length - 1)));
+if ([...w.n].every((ch, i) => grid[r + d[0] * i][c + d[1] * i] === '' || grid[r + d[0] * i][c + d[1] * i] === ch)) {
+const cells = [...w.n].map((ch, i) => { grid[r + d[0] * i][c + d[1] * i] = ch; return (r + d[0] * i) * N + c + d[1] * i; });
+pos.push({ w, cells }); placed = true;
+}
+}
+if (!placed) { ok = false; break; }
+}
+if (ok) break;
+}
+const AB = 'ABCDEFGHIJLMNOPRSTUV';
+grid.forEach(row => row.forEach((ch, c) => { if (!ch) row[c] = AB[Math.floor(Math.random() * AB.length)]; }));
+const colors = ['#9BD3F5', '#FBC1EF', '#B3FFB3', '#FFFF99', '#D9C8FF', '#FFD3A8', '#A8F0E6', '#FFC9C9'];
+let start = null, got = new Map(), revealed = false;
+function draw() {
+const paint = {};
+[...got.entries()].forEach(([n, cells], k) => cells.forEach(x => paint[x] = colors[k % colors.length]));
+const miss = new Set(revealed ? pos.filter(x => !got.has(x.w.n)).flatMap(x => x.cells) : []);
+app.innerHTML = `<div class="card ${p.color || 'pink'}">${intro}<p class="instr" style="margin:0">Toca la primera letra de una palabra y luego la última. Las palabras están → o ↓.</p></div>
+<div class="words">${W.map(w => `<span class="${got.has(w.n) ? 'got' : ''}">${esc(w.show)}</span>`).join('')}</div>
+<div class="ws" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${grid.flat().map((ch, i) => `<button class="wc ${start === i ? 'start' : ''} ${miss.has(i) ? 'miss' : ''}" data-i="${i}" style="${paint[i] ? 'background:' + paint[i] : ''}" ${revealed ? 'disabled' : ''}>${ch}</button>`).join('')}</div>
+${revealed ? '' : `<div class="row"><button class="btn alt" id="give">Ver respuestas</button></div>`}<div id="fb"></div>`;
+if (revealed) return;
+app.querySelectorAll('.wc').forEach(b => b.onclick = () => {
+const i = +b.dataset.i;
+if (start === null) { start = i; return draw(); }
+const r1 = Math.floor(start / N), c1 = start % N, r2 = Math.floor(i / N), c2 = i % N;
+let cells = [];
+if (r1 === r2) for (let c = Math.min(c1, c2); c <= Math.max(c1, c2); c++) cells.push(r1 * N + c);
+else if (c1 === c2) for (let r = Math.min(r1, r2); r <= Math.max(r1, r2); r++) cells.push(r * N + c1);
+start = null;
+const txt = cells.map(x => grid[Math.floor(x / N)][x % N]).join(''), rev = [...txt].reverse().join('');
+const hit = W.find(w => !got.has(w.n) && (w.n === txt || w.n === rev));
+if (hit) got.set(hit.n, cells);
+draw();
+if (got.size === W.length) end(true);
+});
+$('#give').onclick = () => end(false);
+}
+function end(all) {
+revealed = true; score += got.size; draw();
+done(s, all ? `<div class="fb ok"><b>¡Encontraste todas las palabras! 🎉</b>${esc(p.why || '')}</div>`
+: `<div class="fb bad"><b>Encontraste ${got.size} de ${W.length}. Las que faltaban están en gris.</b>${esc(p.why || '')}${repaso(p.repaso)}</div>`);
+}
+draw();
+}
+function quiz(s, intro) {
+const q = s.q, opts = shuffle(q.options.map((t, i) => ({ t, ok: i === q.answer })));
+app.innerHTML = `<div class="card ${s.p.color || 'blue'}">${intro}<p class="q">${esc(q.q)}</p></div>
+<div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="l">${L[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div><div id="fb"></div>`;
+app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+const o = opts[+b.dataset.i];
+app.querySelectorAll('.opt').forEach((x, i) => { x.disabled = true; x.classList.add(opts[i].ok ? 'ok' : 'done'); });
+const right = opts.find(x => x.ok).t;
+if (o.ok) { score++; b.classList.remove('done'); }
+else { b.classList.remove('done'); b.classList.add('bad'); }
+$('#fb').innerHTML = o.ok
+? `<div class="fb ok"><b>¡Muy bien! 🎉</b>${esc(q.ok || q.why)}</div>`
+: `<div class="fb bad"><b>Casi… la respuesta correcta es: ${esc(right)}</b>${esc(q.why)}${repaso(q.repaso || s.p.repaso)}</div>`;
+$('#fb').insertAdjacentHTML('beforeend', nextBtn()); head(s); bindNext();
+});
+}
+function classify(s, intro) {
+const p = s.p, it = s.it;
+const placed = p._placed || (p._placed = p.bins.map(() => []));
+if (s.qi === 0) placed.forEach(x => x.length = 0);
+const BC = ['#B3FFB3', '#FBC1EF', '#9BD3F5', '#FFFF99'];
+const binsHtml = dis => p.bins.map((b, i) => `<button class="bin" style="background:${BC[i % 4]}" data-b="${i}" ${dis ? 'disabled' : ''}><h3>${esc(b)}</h3>${placed[i].map(c => `<span class="chip">${esc(c)}</span>`).join('')}</button>`).join('');
+app.innerHTML = `<div class="card ${p.color || 'yellow'}">${intro}<div class="item">${esc(it.t)}</div><p class="instr" style="margin:0">¿En qué grupo va? Toca un grupo.</p></div><div class="bins" id="bins" style="--nb:${p.bins.length}">${binsHtml(false)}</div><div id="fb"></div>`;
+app.querySelectorAll('.bin').forEach(b => b.onclick = () => {
+const ch = +b.dataset.b, ok = ch === it.bin;
+if (ok) score++;
+placed[it.bin].push(it.t);
+$('#bins').innerHTML = binsHtml(true);
+$('#fb').innerHTML = ok
+? `<div class="fb ok"><b>¡Correcto! 🎉</b>${esc(it.why)}</div>`
+: `<div class="fb bad"><b>Casi… va en «${esc(p.bins[it.bin])}».</b>${esc(it.why)}${repaso(p.repaso)}</div>`;
+$('#fb').insertAdjacentHTML('beforeend', nextBtn()); head(s); bindNext();
+});
+}
+function match(s, intro) {
+const p = s.p;
+const left = shuffle(p.pairs.map((x, i) => ({ t: x[0], i }))), right = shuffle(p.pairs.map((x, i) => ({ t: x[1], i })));
+let selL = null, links = {}; // left index -> right index
+const col = ['#9BD3F5', '#FBC1EF', '#B3FFB3', '#FFFF99', '#D9C8FF', '#FFD3A8'];
+function draw(checked) {
+const order = Object.keys(links).map(Number);
+app.innerHTML = `<div class="card ${p.color || 'pink'}">${intro}<p class="instr" style="margin:0">Toca una opción de la izquierda y luego su pareja de la derecha. Toca otra vez para cambiarla.</p></div>
+<div class="cols"><div class="opts">${left.map(l => { const k = order.indexOf(l.i); return `<button class="opt ${selL === l.i ? 'sel' : ''} ${checked ? (links[l.i] === l.i ? 'ok' : 'bad') : ''}" data-l="${l.i}" ${checked ? 'disabled' : ''} style="${k >= 0 && !checked ? 'background:' + col[k % 6] : ''}">${k >= 0 ? `<span class="pairnum">${k + 1}</span>` : ''}<span>${esc(l.t)}</span></button>`; }).join('')}</div>
+<div class="opts">${right.map(r => { const li = Object.keys(links).find(k => links[k] === r.i); const k = li === undefined ? -1 : order.indexOf(+li); return `<button class="opt" data-r="${r.i}" ${checked ? 'disabled' : ''} style="${k >= 0 && !checked ? 'background:' + col[k % 6] : ''}">${k >= 0 ? `<span class="pairnum">${k + 1}</span>` : ''}<span>${esc(r.t)}</span></button>`; }).join('')}</div></div>
+<div id="fb"></div>${checked ? '' : `<div class="row"><button class="btn" id="chk" ${order.length < p.pairs.length ? 'disabled' : ''}>Comprobar</button></div>`}`;
+if (checked) return;
+app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const i = +b.dataset.l; if (links[i] !== undefined) delete links[i]; selL = i; draw(); });
+app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { if (selL === null) return; const r = +b.dataset.r; for (const k in links) if (links[k] === r) delete links[k]; links[selL] = r; selL = null; draw(); });
+$('#chk').onclick = () => {
+let good = 0; for (const k in links) if (+links[k] === +k) good++;
+score += good; draw(true);
+const wrong = p.pairs.filter((x, i) => links[i] !== i);
+$('#fb').innerHTML = wrong.length === 0
+? `<div class="fb ok"><b>¡Todas las parejas son correctas! 🎉</b>${esc(p.ok || '')}</div>`
+: `<div class="fb bad"><b>Tienes ${good} de ${p.pairs.length}. Las parejas correctas son:</b>${wrong.map(x => `• ${esc(x[0])} → <u>${esc(x[1])}</u>`).join('<br>')}${repaso(p.repaso)}</div>`;
+$('#fb').insertAdjacentHTML('beforeend', nextBtn()); head(s); bindNext();
+};
+}
+draw();
+}
+function order(s, intro) {
+const p = s.p; let list = shuffle(p.items.map((t, i) => ({ t, i })));
+while (list.length > 1 && list.every((x, k) => x.i === k)) list = shuffle(list);
+function draw(checked) {
+app.innerHTML = `<div class="card ${p.color || 'green'}">${intro}<p class="instr" style="margin:0">Usa las flechas ▲ ▼ para acomodar los pasos en orden.</p></div>
+<div class="ord">${list.map((x, k) => `<div class="ordi ${checked ? (x.i === k ? 'ok' : 'bad') : ''}"><span class="n">${k + 1}</span><span class="t">${esc(x.t)}</span>${checked ? '' : `<button class="mv" data-u="${k}" aria-label="Subir" ${k === 0 ? 'disabled' : ''}>▲</button><button class="mv" data-d="${k}" aria-label="Bajar" ${k === list.length - 1 ? 'disabled' : ''}>▼</button>`}</div>`).join('')}</div>
+<div id="fb"></div>${checked ? '' : '<div class="row"><button class="btn" id="chk">Comprobar</button></div>'}`;
+if (checked) return;
+app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { const k = +b.dataset.u; [list[k - 1], list[k]] = [list[k], list[k - 1]]; draw(); app.querySelector(`[data-u="${k - 1}"]`)?.focus(); });
+app.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const k = +b.dataset.d; [list[k + 1], list[k]] = [list[k], list[k + 1]]; draw(); app.querySelector(`[data-d="${k + 1}"]`)?.focus(); });
+$('#chk').onclick = () => {
+const good = list.filter((x, k) => x.i === k).length; score += good; draw(true);
+$('#fb').innerHTML = good === list.length
+? `<div class="fb ok"><b>¡Orden perfecto! 🎉</b>${esc(p.why)}</div>`
+: `<div class="fb bad"><b>Tienes ${good} de ${list.length} en su lugar. El orden correcto es:</b>${p.items.map((t, k) => `${k + 1}. ${esc(t)}`).join('<br>')}<br>${esc(p.why)}${repaso(p.repaso)}</div>`;
+$('#fb').insertAdjacentHTML('beforeend', nextBtn()); head(s); bindNext();
+};
+}
+draw();
+}
+function finish() {
+saveRes();
+$('#step').textContent = '¡Terminaste!'; $('#prog').style.width = '100%'; $('#pts').textContent = `⭐ ${score} / ${total}`;
+if (!total) { app.innerHTML = `<div class="card yellow end"><h2>${esc(ACT.title)}</h2><p class="q" style="font-size:20px;margin:10px 0">${esc(ACT.endMsg || '¡Gracias!')}</p><p class="instr" style="margin-top:12px">${esc(ACT.next || 'Presiona «Siguiente» en la página para continuar.')}</p><div class="row" style="justify-content:center"><button class="btn alt" id="again">↺ Volver a empezar</button></div></div>`; $('#pts').textContent = ''; $('#again').onclick = build; $('#again').focus(); return; }
+const pct = score / total;
+const msg = pct === 1 ? '¡Excelente! Lo hiciste todo bien.' : pct >= 0.7 ? '¡Muy buen trabajo! Revisa las que fallaste y vuelve a intentarlo si quieres.' : 'Vas por buen camino. Repasa los materiales y vuelve a intentarlo: ¡practicar ayuda a aprender!';
+app.innerHTML = `<div class="card yellow end"><h2>${esc(ACT.title)}</h2><p class="big">${score} / ${total}</p><p class="q" style="font-size:18px">${msg}</p>
+<p class="instr" style="margin-top:12px">${esc(ACT.next || 'Cuando estés listo, presiona «Siguiente» en la página para continuar.')}</p>
+<div class="row" style="justify-content:center">${ACT.rubric ? '<button class="btn go" id="rub">📊 Ver mi rúbrica del curso</button>' : ''}<button class="btn alt" id="again">↺ Volver a intentarlo</button></div></div>`;
+$('#again').onclick = build; $('#again').focus();
+if (ACT.rubric) $('#rub').onclick = () => { $('#ttl').textContent = 'Mi rúbrica del curso'; showRubric(loadRes(), false); };
+}
+const ALL = ['0.4','1.1','1.2','1.3','1.4','1.5','2.1','2.2','2.3','2.4','2.5','2.6','2.C','2.7.1','2.7.2','2.8.1','2.8.2','2.9.1','2.9.2','2.10.1','2.10.2','2.11.1','2.11.2','2.12.1','2.12.2','2.P','3.2','3.3.1','3.3.2','3.4','3.5','3.6','3.7'];
+const CRITS = [
+{ k: 'habitos', n: 'Hábitos de estudio', self: -1, ind: [], L: 'Reconoce las acciones que le ayudan a estudiar.', P: 'Reconoce algunos hábitos, pero todavía los confunde.', A: 'Necesita apoyo para reconocer hábitos de estudio.' },
+{ k: 'espacio', n: 'Preparo mi espacio', self: 0, ind: ['2.7.2'], L: 'Prepara sus materiales y reduce distracciones.', P: 'Identifica algunos materiales o distracciones.', A: 'Necesita apoyo para preparar su espacio.' },
+{ k: 'tiempo', n: 'Organizo mi tiempo y mis tareas', self: 1, ind: ['2.8.2', '2.9.2'], L: 'Ordena sus tareas por fecha y arma un horario sencillo.', P: 'Organiza algunas tareas, pero le cuesta ordenarlas.', A: 'Necesita apoyo para organizar su tiempo.' },
+{ k: 'ideas', n: 'Identifico ideas principales', self: 2, ind: ['2.10.2'], L: 'Identifica la idea principal y la distingue de los detalles.', P: 'A veces confunde la idea principal con un detalle.', A: 'Necesita apoyo para encontrar la idea principal.' },
+{ k: 'mapas', n: 'Mapas mentales', self: 3, ind: ['2.11.2'], L: 'Organiza un tema en un mapa con ramas y ejemplos.', P: 'Completa una parte del mapa mental.', A: 'Necesita apoyo para construir mapas mentales.' },
+{ k: 'tarjetas', n: 'Tarjetas de estudio', self: 4, ind: ['2.12.2', '3.5'], L: 'Crea y usa tarjetas para practicar y comprobar.', P: 'Usa tarjetas, pero aún no comprueba sus respuestas.', A: 'Necesita apoyo para estudiar con tarjetas.' },
+];
+const SELF = ['Lo hago solo', 'Con ayuda', 'Necesito practicar'];
+function level(g, m) {
+if (!m) return { n: 'Sin datos', c: '#E5E5E5', k: '' };
+const p = g / m; return p >= 0.8 ? { n: 'Logrado', c: '#B3FFB3', k: 'L' } : p >= 0.5 ? { n: 'En proceso', c: '#FFFF99', k: 'P' } : { n: 'Requiere apoyo', c: '#FBC1EF', k: 'A' };
+}
+function rubricHTML(R, name) {
+const done = ALL.filter(id => R[id]), pend = ALL.filter(id => !R[id]);
+let G = 0, M = 0;
+const rows = CRITS.map(c => {
+let g = 0, m = 0; Object.values(R).forEach(r => { const v = r.c && r.c[c.k]; if (v) { g += v[0]; m += v[1]; } }); G += g; M += m;
+const lv = level(g, m), ind = c.ind.length ? (c.ind.every(i => R[i]) ? '✔ Sí' : c.ind.some(i => R[i]) ? '◐ En parte' : '— No') : '—';
+const sp = R['3.7'] && R['3.7'].x && R['3.7'].x.picks && c.self >= 0 ? SELF[R['3.7'].x.picks[c.self]] : '—';
+return `<tr><td><b>${esc(c.n)}</b>${lv.k ? `<br><small>${esc(c[lv.k])}</small>` : ''}</td><td class="c">${m ? g + ' / ' + m : '—'}</td><td class="c"><span class="lv" style="background:${lv.c}">${lv.n}</span></td><td class="c">${ind}</td><td class="c">${esc(sp)}</td></tr>`;
+}).join('');
+const gl = level(G, M);
+return `<div class="rub"><div class="rh"><div><b>Nombre:</b> ${name !== null ? `<span class="nm">${esc(name) || '________________________'}</span>` : '<input id="nm" placeholder="Escribe tu nombre o número de lista" maxlength="40">'}</div><div><b>Fecha:</b> ${new Date().toLocaleDateString('es-MX')}</div></div>
+<div class="rh"><div><b>Actividades completadas:</b> ${done.length} de ${ALL.length}</div><div><b>Nivel general:</b> <span class="lv" style="background:${gl.c}">${gl.n}</span> ${M ? '(' + Math.round(G / M * 100) + '%)' : ''}</div></div>
+<table><thead><tr><th>Estrategia</th><th>Puntos</th><th>Nivel</th><th>Práctica independiente</th><th>Autoevaluación</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="leg"><b>Niveles:</b> Logrado = 80% o más · En proceso = 50% a 79% · Requiere apoyo = menos de 50%. La autoevaluación viene de la página 3.7.</p>
+${pend.length ? `<p class="leg"><b>Actividades pendientes:</b> ${pend.join(', ')}</p>` : '<p class="leg"><b>¡Completaste todas las actividades del curso! 🎉</b></p>'}</div>`;
+}
+function showRubric(R, printMode, name) {
+$('#step').textContent = ''; $('#prog').style.width = '100%'; $('#pts').textContent = '';
+app.innerHTML = `<div class="card yellow"><h2>Mi rúbrica del curso</h2><p class="instr" style="margin:0">${printMode ? 'Usa el botón para imprimir o guardar como PDF.' : 'Se arma sola con lo que hiciste en las actividades del curso. Escribe tu nombre y ábrela para imprimirla o guardarla como PDF.'}</p></div>
+${Object.keys(R).length ? rubricHTML(R, printMode ? (name || '') : null) : '<div class="card">Todavía no hay actividades guardadas en este dispositivo. Haz las actividades del curso y vuelve aquí.</div>'}
+<div class="row noprint">${printMode ? '<button class="btn go" id="pr">🖨️ Imprimir o guardar PDF</button>' : `<a class="btn go" id="op" target="_blank" rel="noopener" href="#" style="text-decoration:none">🖨️ Abrir para imprimir o guardar PDF</a><button class="btn alt" id="rf">🔄 Actualizar</button><button class="btn alt" id="del">🗑️ Borrar resultados</button>`}</div><div id="fb" class="noprint"></div>`;
+if (printMode) { $('#pr').onclick = () => window.print(); return; }
+const base = (ACT.rubricUrl || 'rubrica.html');
+const upd = () => { const nm = $('#nm') ? $('#nm').value : ''; $('#op').href = base + '#d=' + encodeURIComponent(JSON.stringify(R)) + '&n=' + encodeURIComponent(nm); };
+if ($('#nm')) $('#nm').oninput = upd; upd();
+$('#rf').onclick = () => showRubric(loadRes(), false);
+$('#del').onclick = () => {
+$('#fb').innerHTML = '<div class="fb bad"><b>¿Seguro que quieres borrar todos los resultados de este dispositivo?</b>Hazlo solo si otro niño va a empezar el curso aquí.<div class="row"><button class="btn alt" id="no2">No, regresar</button><button class="btn" id="yes2" style="background:#FBC1EF">Sí, borrar</button></div></div>';
+$('#no2').onclick = () => { $('#fb').innerHTML = ''; };
+$('#yes2').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} showRubric({}, false); };
+};
+}
+function rubricPage() {
+$('#ttl').textContent = ACT.title;
+const h = new URLSearchParams(location.hash.slice(1));
+if (h.get('d')) { let R = {}; try { R = JSON.parse(h.get('d')); } catch (e) {} showRubric(R, true, h.get('n') || ''); }
+else showRubric(loadRes(), false);
+}
+function fit() { const z = Math.max(1, Math.min(1.35, window.innerWidth / 800)); document.body.style.zoom = z; }
+window.addEventListener('resize', fit); fit();
+build();
+</script>
+</body>
+</html>
